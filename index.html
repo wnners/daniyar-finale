@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Clean Friend: Liquid Edition</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="snow-container"></div>
+    <div class="bg-glow"></div>
+
+    <main class="glass-frame">
+      <section id="screen-start" class="screen active">
+        <h1 class="ios-title">Отмой Друга</h1>
+        <input
+          type="text"
+          id="player-name"
+          placeholder="Имя (необязательно)"
+          maxlength="15"
+        />
+
+        <div class="leaderboard-glass">
+          <header>ТОП ИГРОКОВ (ТОП-5)</header>
+
+          <div class="lb-tabs">
+            <button
+              class="lb-tab active"
+              data-lvl="1"
+              onclick="loadLeaderboard(1)"
+            >
+              LVL 1
+            </button>
+            <button class="lb-tab" data-lvl="2" onclick="loadLeaderboard(2)">
+              LVL 2
+            </button>
+            <button class="lb-tab" data-lvl="3" onclick="loadLeaderboard(3)">
+              LVL 3
+            </button>
+          </div>
+
+          <ul id="leaderboard-list">
+            <li style="text-align: center; color: #666; padding: 10px">
+              Загрузка...
+            </li>
+          </ul>
+        </div>
+
+        <button id="btn-to-levels" class="glass-btn primary">Играть</button>
+      </section>
+
+      <section id="screen-levels" class="screen hidden">
+        <h2 class="ios-title">Степень загрязнения</h2>
+        <div class="level-stack">
+          <div class="level-card" data-level="1">
+            <span class="lvl-num">01</span>
+            <div class="lvl-txt"><b>День</b><span>Спокойный темп</span></div>
+          </div>
+          <div class="level-card" data-level="2">
+            <span class="lvl-num">02</span>
+            <div class="lvl-txt">
+              <b>Неделя</b><span>Ускорение в финале</span>
+            </div>
+          </div>
+          <div class="level-card" data-level="3">
+            <span class="lvl-num">03</span>
+            <div class="lvl-txt"><b>Месяц</b><span>Опасайся бомб</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-game" class="screen hidden">
+        <div class="hud-glass">
+          <div class="stat"><span>ВРЕМЯ</span><b id="timer">30</b></div>
+          <div class="stat"><span>СЧЕТ</span><b id="score">0</b></div>
+        </div>
+        <div id="game-area"></div>
+      </section>
+
+      <section id="screen-end" class="screen hidden">
+        <div class="result-glass">
+          <div class="img-wrap">
+            <img id="result-img" src="friend-clean.jpeg" />
+          </div>
+          <h2 id="end-title">Готово!</h2>
+          <button onclick="location.reload()" class="glass-btn">В меню</button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,406 @@
+:root {
+  --bg: #1c1c1e;
+  --glass: rgba(255, 255, 255, 0.1);
+  --border: rgba(255, 255, 255, 0.15);
+  --accent: #f5f5f7;
+  --blue: #0a84ff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.bg-glow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 50%, #2c2c2e 0%, #1c1c1e 100%);
+  z-index: 1;
+}
+
+#snow-container {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.snowflake {
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+.glass-frame {
+  position: relative;
+  z-index: 10;
+  width: 90%;
+  max-width: 380px;
+  height: 80vh;
+  background: var(--glass);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid var(--border);
+  border-radius: 32px;
+  overflow: hidden;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: 0.4s;
+  opacity: 0;
+  pointer-events: none;
+}
+.screen.active {
+  opacity: 1;
+  pointer-events: all;
+}
+.screen.hidden {
+  display: none;
+}
+
+.ios-title {
+  color: var(--accent);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 20px;
+}
+
+input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border);
+  padding: 16px;
+  border-radius: 14px;
+  color: #fff;
+  text-align: center;
+  font-size: 16px;
+  outline: none;
+  margin-bottom: 15px;
+}
+
+.leaderboard-glass {
+  flex-grow: 1;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 18px;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+.leaderboard-glass header {
+  font-size: 10px;
+  color: #888;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+#leaderboard-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  color: #ccc;
+  font-size: 14px;
+}
+
+.glass-btn {
+  width: 100%;
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--glass);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.glass-btn.primary {
+  background: #fff;
+  color: #000;
+}
+
+.level-stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.level-card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  padding: 16px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.level-card:active {
+  transform: scale(0.97);
+  background: rgba(255, 255, 255, 0.05);
+}
+.lvl-num {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--blue);
+  margin-right: 15px;
+  opacity: 0.8;
+}
+.lvl-txt b {
+  display: block;
+  color: #fff;
+  font-size: 16px;
+}
+.lvl-txt span {
+  color: #888;
+  font-size: 12px;
+}
+
+/* ИГРОВОЕ ПОЛЕ */
+.hud-glass {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  background: var(--glass);
+  padding: 12px 20px;
+  border-radius: 16px;
+  margin-bottom: 10px;
+}
+.stat {
+  text-align: center;
+}
+.stat span {
+  font-size: 9px;
+  color: #888;
+  display: block;
+}
+.stat b {
+  font-size: 20px;
+  color: #fff;
+}
+
+#game-area {
+  position: relative;
+  width: 100%;
+  flex-grow: 1;
+  overflow: hidden;
+}
+
+.friend-target {
+  position: absolute;
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background-size: cover;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.1s;
+}
+.friend-target.bomb {
+  background-size: cover;
+  border-color: #000000;
+  box-shadow: 0 0 15px rgba(255, 59, 48, 0.3);
+}
+
+/* ВЫЛЕТАЮЩИЕ СЛОВА */
+.float-msg {
+  position: absolute;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  pointer-events: none;
+  z-index: 1000;
+  animation: msgRise 0.7s ease-out forwards;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+@keyframes msgRise {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.8);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50px) scale(1);
+  }
+}
+
+.img-wrap {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 20px;
+  border: 4px solid var(--border);
+}
+.img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Обновленная иконка друга — без рамок, чистый круг */
+.friend-target {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  /* Убираем рамки, оставляем мягкую тень для объема */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  transition: transform 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  z-index: 50;
+}
+
+/* СЛОЙ БОЛОТНОЙ ГРЯЗИ (Overlay) */
+.friend-target::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* Тот самый болотный/коричневый цвет */
+  background-color: #866f5f;
+  /* Пропорция грязи: управляется через JS переменной --dirt-opacity */
+  opacity: var(--dirt-opacity, 1);
+  mix-blend-mode: multiply; /* Грязь «въедается» в фото, а не просто перекрывает */
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+/* ЭФФЕКТ ВЫЛЕТАЮЩИХ СЛОВ */
+.float-msg {
+  position: absolute;
+  /* Центрируем относительно иконки */
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 100;
+
+  /* Красивый шрифт и тень */
+  font-family: "Arial Black", sans-serif;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8), 0 0 5px var(--blue);
+
+  animation: wordFlyOut 0.8s ease-out forwards;
+}
+
+@keyframes wordFlyOut {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -20%) scale(0.5);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -60%) scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -150%) scale(1);
+  }
+}
+
+/* Анимация клика (сжатие) */
+.friend-target:active {
+  transform: scale(0.85);
+}
+/* Контейнер для кнопок уровней */
+.lb-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 5px;
+}
+
+/* Общий стиль кнопок */
+.lb-tab {
+  flex: 1;
+  padding: 8px 5px;
+  font-size: 11px;
+  font-weight: 800;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px; /* Красивое закругление */
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Эффекты при наведении/активности */
+.lb-tab:active {
+  transform: scale(0.95);
+}
+
+/* Цвета для активных состояний (Светофор) */
+/* LVL 1 - Зеленый */
+.lb-tab[data-lvl="1"].active {
+  background: rgba(48, 209, 88, 0.2);
+  color: #30d158;
+  border-color: #30d158;
+  box-shadow: 0 0 15px rgba(48, 209, 88, 0.3);
+}
+
+/* LVL 2 - Желтый */
+.lb-tab[data-lvl="2"].active {
+  background: rgba(255, 214, 10, 0.2);
+  color: #ffd60a;
+  border-color: #ffd60a;
+  box-shadow: 0 0 15px rgba(255, 214, 10, 0.3);
+}
+
+/* LVL 3 - Красный */
+.lb-tab[data-lvl="3"].active {
+  background: rgba(255, 69, 58, 0.2);
+  color: #ff453a;
+  border-color: #ff453a;
+  box-shadow: 0 0 15px rgba(255, 69, 58, 0.3);
+}
+#leaderboard-list {
+  max-height: 250px; /* Ограничиваем высоту */
+  overflow-y: auto; /* Добавляем внутреннюю прокрутку */
+  padding-right: 5px;
+}
+
+/* Красивый тонкий скроллбар в стиле Liquid Glass */
+#leaderboard-list::-webkit-scrollbar {
+  width: 4px;
+}
+#leaderboard-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
